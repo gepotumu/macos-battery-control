@@ -1,29 +1,31 @@
 # macOS Battery Control
 
-macOS 电池管理脚本，支持 Apple Silicon Mac（M1/M2/M3/M4），帮助你延长电池寿命。
+**English** | [中文](README_zh.md)
 
-## 功能
+A battery management script for Apple Silicon Macs (M1/M2/M3/M4) that helps extend your battery lifespan.
 
-- **限制充电模式** — 将电池充电限制在指定电量（默认 80%），长期插电使用时保护电池
-- **充满模式** — 解除充电限制，允许电池充至 100%
-- **放电模式** — 在插电状态下放电至指定电量，达到目标后自动切换为限制充电模式
-- **状态查看** — 随时查看电池电量和充电状态
+## Features
 
-## 前置依赖
+- **Charge Limiting** — Cap battery charging at a specified level (default 80%) to protect battery health during prolonged plug-in use
+- **Full Charge** — Remove charge limit and allow the battery to charge to 100%
+- **Discharge** — Drain the battery to a target level while plugged in, then automatically switch to charge limiting mode
+- **Status Check** — View current battery level and charging status at any time
 
-本脚本基于 [battery CLI](https://github.com/actuallymentor/battery) 工具，请先安装：
+## Prerequisites
+
+This script relies on the [battery CLI](https://github.com/actuallymentor/battery) tool. Install it first:
 
 ```bash
 curl -s https://raw.githubusercontent.com/actuallymentor/battery/main/setup.sh | bash
 ```
 
-或通过 Homebrew：
+Or via Homebrew:
 
 ```bash
 brew install battery
 ```
 
-## 安装
+## Installation
 
 ```bash
 git clone https://github.com/gepotumu/macos-battery-control.git
@@ -31,58 +33,58 @@ cd macos-battery-control
 chmod +x battery-manager.sh
 ```
 
-## 使用方法
+## Usage
 
 ```bash
-./battery-manager.sh <命令> [参数]
+./battery-manager.sh <command> [argument]
 ```
 
-### 命令列表
+### Commands
 
-| 命令 | 别名 | 参数 | 说明 |
-|------|------|------|------|
-| `limit` | `l`, `maintain`, `m` | [百分比] | 限制充电到指定电量（默认 80%） |
-| `full` | `f`, `charge`, `c` | — | 充满电池至 100% |
-| `discharge` | `d`, `drain` | [百分比] | 放电到指定电量（默认 80%），完成后自动限制充电 |
-| `status` | `s` | — | 查看当前电池状态 |
-| `stop` | `off`, `reset` | — | 停止所有电池管理，恢复默认充电行为 |
-| `help` | `h` | — | 显示帮助信息 |
+| Command | Aliases | Argument | Description |
+|---------|---------|----------|-------------|
+| `limit` | `l`, `maintain`, `m` | [percentage] | Limit charging to specified level (default 80%) |
+| `full` | `f`, `charge`, `c` | — | Charge battery to 100% |
+| `discharge` | `d`, `drain` | [percentage] | Discharge to target level (default 80%), then auto-limit |
+| `status` | `s` | — | Show current battery status |
+| `stop` | `off`, `reset` | — | Stop all battery management, restore default behavior |
+| `help` | `h` | — | Show help message |
 
-### 示例
+### Examples
 
 ```bash
-# 限制充电到 80%（推荐日常使用）
+# Limit charging to 80% (recommended for daily use)
 ./battery-manager.sh limit
 
-# 限制充电到 75%
+# Limit charging to 75%
 ./battery-manager.sh limit 75
 
-# 充满电池（出门前使用）
+# Charge to 100% (before heading out)
 ./battery-manager.sh full
 
-# 放电到 80%
+# Discharge to 80%
 ./battery-manager.sh discharge
 
-# 放电到 70%
+# Discharge to 70%
 ./battery-manager.sh discharge 70
 
-# 查看当前电池状态
+# Check battery status
 ./battery-manager.sh status
 
-# 停止电池管理
+# Stop battery management
 ./battery-manager.sh stop
 ```
 
-## 为什么需要控制充电？
+## Why Control Charging?
 
-长期将锂电池保持在 100% 会加速电池老化。将电量维持在 80% 左右可以显著延长电池循环寿命。当你长期插电使用 Mac 时，使用限制充电功能是保护电池的最佳实践。
+Keeping a lithium battery at 100% for extended periods accelerates degradation. Maintaining the charge around 80% can significantly extend the battery's cycle life. Using the charge limiting feature is a best practice when your Mac stays plugged in for long periods.
 
-## 系统要求
+## Requirements
 
-- macOS（仅支持 macOS）
-- Apple Silicon Mac（M1/M2/M3/M4）
-- [battery CLI](https://github.com/actuallymentor/battery) 工具
+- macOS only
+- Apple Silicon Mac (M1/M2/M3/M4)
+- [battery CLI](https://github.com/actuallymentor/battery) tool
 
-## 许可证
+## License
 
 MIT License
